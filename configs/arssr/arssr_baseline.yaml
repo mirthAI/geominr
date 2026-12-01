@@ -1,0 +1,18 @@
+# Scratch RDN (128 features, 8 blocks, 3 layers), decoder depth 8, width 256.
+# Left/right slices stacked along depth. Query excluded. Angle coordinate t-0.5.
+# Full-plane L1 loss in fp32. Select maximum clamped center-crop validation PSNR.
+mode: train
+data_dir: data/dataset
+output_dir: output/arssr
+seed: 42
+patch_size: [64, 64]
+batch_size: 16
+epochs: 300
+max_hours: 22
+lr: 0.0001
+betas: [0.9, 0.999]
+lr_step: 200
+lr_factor: 0.5
+test_jitter: 128
+wandb:
+  enabled: false

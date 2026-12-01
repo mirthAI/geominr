@@ -67,8 +67,22 @@ Expected processed layout:
 | --- | --- | --- |
 | geomINR | `configs/model/model.yaml` | Coming after publication |
 | ViT-S/2 baseline | `configs/vit/vit_baseline.yaml` | Not provided |
+| ArSSR baseline | `configs/arssr/arssr_baseline.yaml` | Not provided |
 
 Ablation configs are under `configs/ablation/`.
+
+### ArSSR two-slice baseline
+
+Run these commands from the repository root with the train, val and test splits prepared as described above. The upstream ArSSR repository has no license, so fetch its implementation separately at the paper’s pinned commit.
+
+```bash
+git clone https://github.com/iwuqing/ArSSR external/ArSSR
+git -C external/ArSSR checkout --detach 7e10fe0117efda7091d7ecda45c34a7202439642
+python scripts/train-arssr.py --config configs/arssr/arssr_baseline.yaml
+python scripts/train-arssr.py --config configs/arssr/arssr_baseline.yaml --set mode=test
+```
+
+Training selects the checkpoint with the highest validation PSNR in `output/arssr/best.pt`. Test mode loads it and prints patch-level means and sample standard deviations.
 
 ## Training
 To start training geomINR, use:
